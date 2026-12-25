@@ -112,6 +112,11 @@ body{font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic Pro',sans-serif;backg
 .btn-menu:hover{border-color:var(--ink-sub);}
 @media(max-width:420px){.card{padding:22px 16px;}.q-kanji{font-size:2.4rem;}.choices{gap:8px;}.choice{font-size:1.1rem;padding:14px 8px;}}
 </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#9c6644">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <header class="app-header">
@@ -388,5 +393,6 @@ function show(id){['screen-loading','screen-menu','screen-quiz','screen-result']
 function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&document.getElementById('next-btn').classList.contains('show'))nextQ();});
 </script>
+  <script>if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }</script>
 </body>
 </html>
